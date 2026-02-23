@@ -1,0 +1,20 @@
+
+<h2>Публичные посты</h2>
+<a href='/post/new'>Новый пост</a> |
+<a href='/feed'>Моя лента</a> |
+<a href='/logout'>Выход</a>
+<form method='get'>
+<input name='tag' placeholder='Фильтр по тегу'>
+<button>Фильтр</button>
+</form>
+{% for p in posts %}
+<hr>
+<b>{{p.title}}</b> ({{p.username}})<br>
+{{p.content}}<br>
+Теги: {{p.tags}}<br>
+<form action="/comment/{{p.id}}" method="post">
+<input name="content" placeholder="Комментарий">
+<button>Отправить</button>
+</form>
+<a href="/delete/{{p.id}}">Удалить</a>
+{% endfor %}
